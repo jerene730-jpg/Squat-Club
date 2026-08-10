@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQUAT CLUB 深蹲俱樂部</title>
+  <!-- Google Fonts: 引入手繪/復古風格字體與標準黑體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500;700&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-color: #f3efe0;          /* 底色：復古米黃色 */
+      --card-bg: #fcfbf7;           /* 卡片底色 */
+      --text-main: #2b2b2b;         /* 主文字深色 */
+      --border-dark: #1f1f1f;       /* 粗黑框顏色 */
+      --stamp-red: #c84031;         /* 蓋章與強調紅色 */
+      --gray-text: #8c857b;         /* 次要灰色文字 */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      padding: 20px 15px 40px;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px; /* 模擬手機介面寬度 */
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* 頂部導覽頁籤 */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background-color: #e2dcce;
+      padding: 5px;
+      border-radius: 12px;
+      border: 2px solid var(--border-dark);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 8px 0;
+      border: none;
+      background: transparent;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gray-text);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      box-shadow: 0 2px 0 var(--border-dark);
+    }
+
+    /* 各分頁顯示控管 */
+    .tab-content {
+      display: none;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .tab-content.active {
+      display: flex;
+    }
+
+    /* Header 頂部標題與分隔線 */
+    .header {
+      text-align: center;
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--border-dark);
+      position: relative;
+    }
+
+    .header::after {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 1px;
+      background-color: var(--border-dark);
+      margin-top: 3px;
+    }
+
+    .header-title {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .brand-en {
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--stamp-red);
+      letter-spacing: 1px;
+    }
+
+    .brand-zh {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--gray-text);
+      margin-left: 5px;
+    }
+
+    /* 日期選擇控制列 */
+    .date-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--card-bg);
+      border: 2px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 6px 12px;
+    }
+
+    .date-nav-btn {
+      background: none;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .date-picker-input {
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    /* 日期顯示區 */
+    .date-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin: 2px 0;
+    }
+
+    .day-circle {
+      width: 65px;
+      height: 65px;
+      border: 2px solid var(--stamp-red);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--border-dark);
+      font-family: 'Kiwi Maru', serif;
+    }
+
+    .date-details {
+      display: flex;
+      flex-direction: column;
+      font-weight: 700;
+      color: var(--stamp-red);
+      font-size: 1.1rem;
+      line-height: 1.2;
+    }
+
+    /* 今日任務欄 */
+    .task-banner {
+      background-color: #2b2621;
+      color: #fff;
+      border-radius: 8px;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+    }
+
+    .task-title {
+      color: #df9e59;
+      letter-spacing: 1px;
+    }
+
+    .task-content {
+      letter-spacing: 1px;
+    }
+
+    /* 成員卡片列表 */
+    .member-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .member-card {
+      background-color: var(--card-bg);
+      border: 3px solid var(--border-dark);
+      border-radius: 20px;
+      box-shadow: 3px 4px 0px var(--border-dark);
+      display: flex;
+      overflow: hidden;
+      position: relative;
+      min-height: 120px;
+    }
+
+    /* 左側色塊標籤 */
+    .card-label {
+      width: 50px;
+      min-width: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-weight: 700;
+      border-right: 3px solid var(--border-dark);
+      padding: 12px 4px;
+      text-align: center;
+      writing-mode: vertical-lr;
+      letter-spacing: 2px;
+      word-break: break-all;
+    }
+
+    .bg-red { background-color: #b54536; }
+    .bg-green { background-color: #3b7066; }
+    .bg-blue { background-color: #4b6893; }
+    .bg-orange { background-color: #cb7e3e; }
+    .bg-purple { background-color: #7b5294; }
+    .bg-olive { background-color: #527b52; }
+
+    .card-content {
+      flex: 1;
+      padding: 12px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .comment-box {
+      border: 1px dashed #b0a89d;
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      color: var(--gray-text);
+      background-color: #faf8f3;
+      width: 100%;
+    }
+
+    .comment-input {
+      border: none;
+      background: transparent;
+      outline: none;
+      color: var(--text-main);
+      width: 100%;
+      font-size: 0.85rem;
+    }
+
+    .task-pill {
+      border: 1.5px solid var(--border-dark);
+      border-radius: 15px;
+      padding: 2px 10px;
+      width: max-content;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .task-pill span {
+      color: var(--stamp-red);
+      font-size: 0.95rem;
+      margin-left: 2px;
+    }
+
+    .status-text {
+      font-size: 0.8rem;
+      color: var(--gray-text);
+    }
+
+    .cancel-btn {
+      font-size: 0.8rem;
+      color: var(--gray-text);
+      text-decoration: underline;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .card-stamp-area {
+      width: 100px;
+      min-width: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-right: 8px;
+    }
+
+    .stamp-btn {
+      width: 76px;
+      height: 76px;
+      border: 2px dashed #b5ae9f;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.1s ease;
+    }
+
+    .stamp-btn:active {
+      transform: scale(0.95);
+    }
+
+    .stamp-btn .title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #6e675d;
+    }
+
+    .stamp-btn .sub {
+      font-size: 0.6rem;
+      color: #9e978c;
+      margin-top: 2px;
+    }
+
+    .stamped-mark {
+      width: 76px;
+      height: 76px;
+      border: 3px solid var(--stamp-red);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: var(--stamp-red);
+      transform: rotate(-12deg);
+      position: relative;
+      box-shadow: inset 0 0 2px rgba(200, 64, 49, 0.5);
+      animation: stamp-anim 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .stamped-mark::before {
+      content: '';
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border: 1px solid var(--stamp-red);
+      border-radius: 50%;
+    }
+
+    .stamped-mark .text-main {
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .stamped-mark .text-sub {
+      font-size: 0.5rem;
+      font-weight: 900;
+      margin-top: -2px;
+    }
+
+    .stamp-time {
+      position: absolute;
+      bottom: 6px;
+      right: 10px;
+      font-size: 0.65rem;
+      color: var(--stamp-red);
+      font-weight: 700;
+    }
+
+    @keyframes stamp-anim {
+      0% { transform: scale(2) rotate(0deg); opacity: 0; }
+      100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+    }
+
+    /* 📊 統計分頁頁面 */
+    .stats-card {
+      background: var(--card-bg);
+      border: 3px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 3px 4px 0px var(--border-dark);
+    }
+
+    .stats-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed #b0a89d;
+    }
+
+    .stats-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .month-select {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-dark);
+      background: var(--bg-color);
+      font-weight: 700;
+    }
+
+    .member-stat-item {
+      margin-bottom: 15px;
+    }
+
+    .stat-name-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 5px;
+    }
+
+    .progress-bar-bg {
+      height: 12px;
+      background: #e2dcce;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-dark);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--stamp-red);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .cal-day-header {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gray-text);
+      padding: 2px 0;
+    }
+
+    .cal-day-cell {
+      aspect-ratio: 1;
+      border: 1px solid #d0c8b8;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .cal-day-cell.empty {
+      background: transparent;
+      border: none;
+    }
+
+    .cal-dots {
+      display: flex;
+      gap: 2px;
+      margin-top: 2px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .cal-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #ccc;
+    }
+
+    .cal-dot.done {
+      background: var(--stamp-red);
+    }
+
+    /* ⚙️ 成員管理分頁樣式 */
+    .quota-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--stamp-red);
+      margin-left: 8px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .color-select-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .color-options {
+      display: flex;
+      gap: 8px;
+    }
+
+    .color-option-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border-dark);
+      cursor: pointer;
+      opacity: 0.5;
+      transition: all 0.2s;
+    }
+
+    .color-option-btn.selected {
+      opacity: 1;
+      transform: scale(1.15);
+      box-shadow: 0 0 0 2px var(--card-bg), 0 0 0 4px var(--border-dark);
+    }
+
+    .input-text {
+      flex: 1;
+      padding: 10px 12px;
+      border: 2px solid var(--border-dark);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      background: #fff;
+    }
+
+    .btn-primary {
+      padding: 10px 16px;
+      background-color: var(--stamp-red);
+      color: #fff;
+      border: 2px solid var(--border-dark);
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--border-dark);
+    }
+
+    .btn-primary:disabled {
+      background-color: #b0a89d;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--border-dark);
+    }
+
+    .manage-member-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-bg);
+      border: 2px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+    }
+
+    .manage-member-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .color-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-dark);
+      flex-shrink: 0;
+    }
+
+    .btn-danger {
+      background: none;
+      border: none;
+      color: var(--stamp-red);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+      text-decoration: underline;
+    }
+
+    .empty-tip {
+      text-align: center;
+      color: var(--gray-text);
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 頂部頁籤選單 -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('checkin')">📅 今日打卡</button>
+      <button class="tab-btn" onclick="switchTab('stats')">📊 月底統計</button>
+      <button class="tab-btn" onclick="switchTab('members')">⚙️ 成員</button>
+    </nav>
+
+    <!-- Header 頂部標頭 -->
+    <header class="header">
+      <div class="header-title">
+        <span class="brand-en">SQUAT CLUB</span>
+        <span class="brand-zh">深蹲俱樂部</span>
+        <span class="brand-sub">同甘共蹲 · est. 2026</span>
+      </div>
+    </header>
+
+    <!-- ==================== TAB 1: 打卡頁面 ==================== -->
+    <main id="tab-checkin" class="tab-content active">
+      <div class="date-nav">
+        <button class="date-nav-btn" onclick="changeDate(-1)">◀ 前一天</button>
+        <input type="date" id="date-picker" class="date-picker-input" onchange="onDatePickerChange(this.value)">
+        <button class="date-nav-btn" onclick="changeDate(1)">後一天 ▶</button>
+      </div>
+
+      <section class="date-section">
+        <div class="day-circle" id="day-number">10</div>
+        <div class="date-details">
+          <span id="month-text">八月</span>
+          <span id="weekday-text">星期一</span>
+        </div>
+      </section>
+
+      <section class="task-banner">
+        <span class="task-title">今日任務</span>
+        <span class="task-content">深蹲 40 下</span>
+      </section>
+
+      <section class="member-list" id="member-list">
+        <!-- 由 JS 動態渲染 -->
+      </section>
+    </main>
+
+    <!-- ==================== TAB 2: 月底統計頁面 ==================== -->
+    <section id="tab-stats" class="tab-content">
+      <div class="stats-card">
+        <div class="stats-header">
+          <span class="stats-title">月度完成率概覽</span>
+          <input type="month" id="stats-month-picker" class="month-select" onchange="renderStats()">
+        </div>
+        <div id="stats-progress-list">
+          <!-- 統計進度條區 -->
+        </div>
+      </div>
+
+      <div class="stats-card">
+        <div class="stats-title" style="margin-bottom: 10px;">當月每日打卡月曆</div>
+        <div class="calendar-grid" id="calendar-grid">
+          <!-- 月曆圖表區 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 成員管理頁面 ==================== -->
+    <section id="tab-members" class="tab-content">
+      <div class="stats-card">
+        <div class="stats-title" style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+          <span>新增成員 (上限15字)</span>
+          <span id="member-quota-count" class="quota-badge">(0/10 人)</span>
+        </div>
+        <div class="form-group">
+          <div class="input-row">
+            <input type="text" id="new-member-name" class="input-text" placeholder="輸入成員名字..." maxlength="15">
+            <button id="add-member-btn" class="btn-primary" onclick="addMember()">加入</button>
+          </div>
+          <div class="color-select-row">
+            <span>選擇色塊：</span>
+            <div class="color-options" id="color-picker-options">
+              <!-- 由 JS 生成色塊選單 -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-card">
+        <div class="stats-title" style="margin-bottom: 12px;">現有成員列表</div>
+        <div id="manage-member-list">
+          <!-- 成員列表 -->
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const MAX_MEMBERS = 10; // 成員人數上限限制
+
+    const AVAILABLE_COLORS = [
+      { name: '經典紅', class: 'bg-red' },
+      { name: '復古綠', class: 'bg-green' },
+      { name: '海軍藍', class: 'bg-blue' },
+      { name: '暖橘', class: 'bg-orange' },
+      { name: '典雅紫', class: 'bg-purple' },
+      { name: '橄欖綠', class: 'bg-olive' }
+    ];
+
+    let selectedColorClass = AVAILABLE_COLORS[0].class;
+
+    let state = {
+      members: [],
+      records: {}
+    };
+
+    let currentDateStr = getTodayStr();
+
+    function init() {
+      loadState();
+      document.getElementById('date-picker').value = currentDateStr;
+      
+      const now = new Date();
+      const currentMonthStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      document.getElementById('stats-month-picker').value = currentMonthStr;
+
+      renderColorPickerOptions();
+      renderCurrentDateView();
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      return formatDate(d);
+    }
+
+    function formatDate(d) {
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function saveState() {
+      localStorage.setItem('squat_club_data_v2', JSON.stringify(state));
+    }
+
+    function loadState() {
+      const data = localStorage.getItem('squat_club_data_v2');
+      if (data) {
+        try {
+          state = JSON.parse(data);
+        } catch (e) {
+          console.error("Failed to parse stored state", e);
+        }
+      } else {
+        saveState();
+      }
+    }
+
+    function renderColorPickerOptions() {
+      const container = document.getElementById('color-picker-options');
+      container.innerHTML = '';
+
+      AVAILABLE_COLORS.forEach(c => {
+        const btn = document.createElement('div');
+        btn.className = `color-option-btn ${c.class} ${selectedColorClass === c.class ? 'selected' : ''}`;
+        btn.onclick = () => {
+          selectedColorClass = c.class;
+          renderColorPickerOptions();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+      event.target.classList.add('active');
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+
+      if (tabName === 'stats') {
+        renderStats();
+      } else if (tabName === 'members') {
+        renderManageMembers();
+      }
+    }
+
+    function changeDate(offsetDays) {
+      const [y, m, d] = currentDateStr.split('-').map(Number);
+      const targetDate = new Date(y, m - 1, d + offsetDays);
+      currentDateStr = formatDate(targetDate);
+      document.getElementById('date-picker').value = currentDateStr;
+      renderCurrentDateView();
+    }
+
+    function onDatePickerChange(val) {
+      if (!val) return;
+      currentDateStr = val;
+      renderCurrentDateView();
+    }
+
+    function getFontSizeForName(name) {
+      const len = name.length;
+      if (len <= 4) return '1.05rem';
+      if (len <= 8) return '0.9rem';
+      if (len <= 12) return '0.8rem';
+      return '0.72rem';
+    }
+
+    function renderCurrentDateView() {
+      const [y, m, d] = currentDateStr.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+
+      const months = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
+      const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+
+      document.getElementById('day-number').innerText = d;
+      document.getElementById('month-text').innerText = months[m - 1];
+      document.getElementById('weekday-text').innerText = weekdays[dateObj.getDay()];
+
+      if (!state.records[currentDateStr]) {
+        state.records[currentDateStr] = {};
+      }
+      const dayRecord = state.records[currentDateStr];
+
+      const listContainer = document.getElementById('member-list');
+      listContainer.innerHTML = '';
+
+      if (state.members.length === 0) {
+        listContainer.innerHTML = `
+          <div class="empty-tip">
+            目前還沒有成員喔！<br>請點擊上方<b>「⚙️ 成員」</b>分頁加入大家吧！
+          </div>
+        `;
+        return;
+      }
+
+      state.members.forEach(member => {
+        const mRecord = dayRecord[member.id] || { isDone: false, time: '', comment: '' };
+
+        const card = document.createElement('div');
+        card.className = 'member-card';
+
+        let actionAreaHTML = '';
+        let footerAreaHTML = '';
+
+        if (mRecord.isDone) {
+          actionAreaHTML = `
+            <div class="stamped-mark">
+              <span class="text-main">達成</span>
+              <span class="text-sub">SQUAT!</span>
+            </div>
+            <div class="stamp-time">${mRecord.time} 蓋章</div>
+          `;
+          footerAreaHTML = `
+            <button class="cancel-btn" onclick="toggleStamp('${member.id}')">蓋錯了？取消打卡</button>
+          `;
+        } else {
+          actionAreaHTML = `
+            <button class="stamp-btn" onclick="toggleStamp('${member.id}')">
+              <span class="title">蓋章</span>
+              <span class="sub">按此打卡</span>
+            </button>
+          `;
+          footerAreaHTML = `<span class="status-text">尚未打卡</span>`;
+        }
+
+        const displayName = escapeHtml(member.name);
+        const fontSize = getFontSizeForName(member.name);
+
+        card.innerHTML = `
+          <div class="card-label ${member.colorClass}" style="font-size: ${fontSize};">${displayName}</div>
+          <div class="card-content">
+            <div class="comment-box">
+              <input type="text" 
+                     class="comment-input" 
+                     placeholder="嗆一句..." 
+                     value="${escapeHtml(mRecord.comment || '')}"
+                     onchange="updateComment('${member.id}', this.value)">
+            </div>
+            <div class="task-pill">深蹲 <span>40</span></div>
+            <div>${footerAreaHTML}</div>
+          </div>
+          <div class="card-stamp-area">
+            ${actionAreaHTML}
+          </div>
+        `;
+
+        listContainer.appendChild(card);
+      });
+    }
+
+    function toggleStamp(memberId) {
+      if (!state.records[currentDateStr]) {
+        state.records[currentDateStr] = {};
+      }
+      const dayRecord = state.records[currentDateStr];
+      const current = dayRecord[memberId] || { isDone: false, time: '', comment: '' };
+
+      if (!current.isDone) {
+        const now = new Date();
+        const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        dayRecord[memberId] = { ...current, isDone: true, time: timeStr };
+      } else {
+        dayRecord[memberId] = { ...current, isDone: false, time: '' };
+      }
+
+      saveState();
+      renderCurrentDateView();
+    }
+
+    function updateComment(memberId, val) {
+      if (!state.records[currentDateStr]) {
+        state.records[currentDateStr] = {};
+      }
+      const dayRecord = state.records[currentDateStr];
+      const current = dayRecord[memberId] || { isDone: false, time: '', comment: '' };
+      dayRecord[memberId] = { ...current, comment: val };
+
+      saveState();
+    }
+
+    function renderStats() {
+      const monthVal = document.getElementById('stats-month-picker').value;
+      if (!monthVal) return;
+
+      const [year, month] = monthVal.split('-').map(Number);
+      const daysInMonth = new Date(year, month, 0).getDate();
+
+      const memberDoneCounts = {};
+      state.members.forEach(m => memberDoneCounts[m.id] = 0);
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const dayRecord = state.records[dateStr];
+        if (dayRecord) {
+          state.members.forEach(m => {
+            if (dayRecord[m.id] && dayRecord[m.id].isDone) {
+              memberDoneCounts[m.id]++;
+            }
+          });
+        }
+      }
+
+      const progressContainer = document.getElementById('stats-progress-list');
+      progressContainer.innerHTML = '';
+
+      if (state.members.length === 0) {
+        progressContainer.innerHTML = `<div class="empty-tip">無成員資料</div>`;
+      }
+
+      state.members.forEach(m => {
+        const doneDays = memberDoneCounts[m.id] || 0;
+        const percentage = Math.round((doneDays / daysInMonth) * 100);
+
+        const item = document.createElement('div');
+        item.className = 'member-stat-item';
+        item.innerHTML = `
+          <div class="stat-name-row">
+            <span>${escapeHtml(m.name)}</span>
+            <span>${doneDays} / ${daysInMonth} 天 (${percentage}%)</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width: ${percentage}%;"></div>
+          </div>
+        `;
+        progressContainer.appendChild(item);
+      });
+
+      const calGrid = document.getElementById('calendar-grid');
+      calGrid.innerHTML = '';
+
+      const weekHeaders = ['日', '一', '二', '三', '四', '五', '六'];
+      weekHeaders.forEach(h => {
+        const el = document.createElement('div');
+        el.className = 'cal-day-header';
+        el.innerText = h;
+        calGrid.appendChild(el);
+      });
+
+      const firstDayOfWeek = new Date(year, month - 1, 1).getDay();
+
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        const emptyCell = document.createElement('div');
+        emptyCell.className = 'cal-day-cell empty';
+        calGrid.appendChild(emptyCell);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const dayRecord = state.records[dateStr] || {};
+
+        const cell = document.createElement('div');
+        cell.className = 'cal-day-cell';
+        cell.onclick = () => {
+          currentDateStr = dateStr;
+          document.getElementById('date-picker').value = currentDateStr;
+          switchTab('checkin');
+          document.querySelectorAll('.tab-btn')[0].classList.add('active');
+          document.querySelectorAll('.tab-btn')[1].classList.remove('active');
+        };
+
+        let dotsHTML = '<div class="cal-dots">';
+        state.members.forEach(m => {
+          const isDone = dayRecord[m.id] && dayRecord[m.id].isDone;
+          dotsHTML += `<div class="cal-dot ${isDone ? 'done' : ''}"></div>`;
+        });
+        dotsHTML += '</div>';
+
+        cell.innerHTML = `<span>${day}</span>${dotsHTML}`;
+        calGrid.appendChild(cell);
+      }
+    }
+
+    // 渲染成員管理頁面與檢查 Quota
+    function renderManageMembers() {
+      const container = document.getElementById('manage-member-list');
+      const quotaBadge = document.getElementById('member-quota-count');
+      const addBtn = document.getElementById('add-member-btn');
+      const nameInput = document.getElementById('new-member-name');
+
+      const count = state.members.length;
+      quotaBadge.innerText = `(${count}/${MAX_MEMBERS} 人)`;
+
+      if (count >= MAX_MEMBERS) {
+        addBtn.disabled = true;
+        nameInput.placeholder = "已達到上限 10 人";
+      } else {
+        addBtn.disabled = false;
+        nameInput.placeholder = "輸入成員名字...";
+      }
+
+      container.innerHTML = '';
+
+      if (count === 0) {
+        container.innerHTML = `<div class="empty-tip">尚未加入任何成員</div>`;
+        return;
+      }
+
+      state.members.forEach((m) => {
+        const item = document.createElement('div');
+        item.className = 'manage-member-item';
+        item.innerHTML = `
+          <div class="manage-member-info">
+            <div class="color-dot ${m.colorClass}"></div>
+            <span>${escapeHtml(m.name)}</span>
+          </div>
+          <button class="btn-danger" onclick="deleteMember('${m.id}')">刪除</button>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    // 新增成員 (含最多 10 人限制)
+    function addMember() {
+      if (state.members.length >= MAX_MEMBERS) {
+        alert('成員人數已達上限 (最多 10 人)！');
+        return;
+      }
+
+      const input = document.getElementById('new-member-name');
+      const name = input.value.trim();
+
+      if (!name) {
+        alert('請輸入成員名字！');
+        return;
+      }
+
+      if (name.length > 15) {
+        alert('成員名字長度不可超過15個字！');
+        return;
+      }
+
+      const newId = String(Date.now());
+
+      state.members.push({ id: newId, name, colorClass: selectedColorClass });
+      saveState();
+
+      input.value = '';
+      renderManageMembers();
+      renderCurrentDateView();
+    }
+
+    function deleteMember(id) {
+      if (confirm('確定要刪除該成員嗎？')) {
+        state.members = state.members.filter(m => m.id !== id);
+        saveState();
+        renderManageMembers();
+        renderCurrentDateView();
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+    }
+
+    init();
+  </script>
+</body>
+</html>
